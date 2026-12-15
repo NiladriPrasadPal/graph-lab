@@ -1,0 +1,17 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #000;
+    color: #f2f2ee;
+    font-family: 'DM Sans', Arial, sans-serif;
+}
+
+.app-shell {
+    width: min(1440px, calc(100% - 80px));
+    margin: 0 auto;
+    padding: 50px 0;
+}
