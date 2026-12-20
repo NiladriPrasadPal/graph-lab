@@ -303,6 +303,12 @@ body {
     background: #010101;
 }
 
+#graphCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
 .canvas-hint {
     position: absolute;
     left: 17px;
