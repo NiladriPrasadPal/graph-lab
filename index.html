@@ -12,8 +12,84 @@
 </head>
 <body>
     <main class="app-shell">
-        <h1>GraphLab</h1>
-        <p>A space to explore mathematics.</p>
+        <header class="topbar">
+            <a href="#" class="brand">
+                <span class="brand-mark">g.</span>
+                <span>graph<span class="brand-light">lab</span></span>
+            </a>
+            <div class="topbar-center">
+                <span class="status-dot"></span>
+                An interactive mathematical space
+            </div>
+            <div class="top-actions">
+                <button class="text-button">About</button>
+                <button class="icon-button" aria-label="Settings">↗</button>
+            </div>
+        </header>
+        <section class="intro">
+            <div class="eyebrow">01 / the graphing experience</div>
+            <h1>
+                Mathematics,<br>
+                <em>made visible.</em>
+            </h1>
+            <p>
+                Explore functions, discover patterns, and see mathematics
+                from a different perspective.
+            </p>
+        </section>
+        <div class="workspace">
+            <aside class="expression-panel">
+                <div class="panel-heading"> 
+                    <div>
+                        <div class="eyebrow">Your Functions</div>
+                        <h2>Expressions <span>01</span></h2>
+                    </div>
+                    <button class="add-button">+</button>
+                </div>
+                <div class="expression-list">
+                    <div class="expression-card">
+                        <div class="curve-swatch"></div>
+                        <div class="expression-main">
+                            <div class="expression-label">f(x)</div>
+                            <input
+                                type="text"
+                                class="expression-input"
+                                value="x^2"
+                                placeholder="Enter a function"
+                            >
+                        </div>
+                    </div>
+                </div>
+            </aside>
+            <section class="graph-panel">
+                <div class="graph-toolbar">
+                    <div class="graph-title">
+                        <strong>Coordinate plane</strong>
+                        <span class="eyebrow">2D Cartesian Space</span>
+                    </div>
+                    <div class="graph-tools">
+                        <button aria-label="Toggle grid" class="tool-button">Grid</button>
+                        <button aria-label="Zoom out" class="round-tool">-</button>
+                        <button aria-label="Zoom in" class="round-tool">+</button>
+                        <button aria-label="Reset graph" class="tool-button">Reset</button>
+                        <button aria-label="Add expression" class="add-button">+</button>
+                    </div>
+                </div>
+                <div class="canvas-wrap">
+                    <div class="canvas-hint">
+                        Drag To Move <span>.</span> Scroll to zoom
+                    </div>
+                    <div class="coordinate-readout">
+                        x: 0.00 &nbsp; y: 0.00
+                    </div>
+                    <canvas id="graphCanvas"></canvas>
+                </div>
+                <div class="graph-footer">
+                    <span>Ready To Explore</span>
+                    <span>2D / Cartesian</span>
+                </div>
+            </section>
+        </div>
     </main>
 <script src="js/game.js"></script>
 </body>
