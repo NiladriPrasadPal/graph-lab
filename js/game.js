@@ -55,11 +55,83 @@ function drawAxes() {
     ctx.stroke();
 }
 
+function drawTicks() {
+    const spacing = 40;
+    const centerX = width / 2;
+    const centerY = height / 2;
+    const tickSize = 5;
+
+    ctx.strokeStyle = "rgba(242, 242, 238, 0.4)";
+    ctx.lineWidth = 1;
+
+    for (let x = centerX; x <= width; x += spacing) {
+        ctx.beginPath();
+        ctx.moveTo(x, centerY - tickSize);
+        ctx.lineTo(x, centerY + tickSize);
+        ctx.stroke();
+    }
+
+    for (let x = centerX - spacing; x >= 0; x -= spacing) {
+        ctx.beginPath();
+        ctx.moveTo(x, centerY - tickSize);
+        ctx.lineTo(x, centerY + tickSize);
+        ctx.stroke();
+    }
+
+    for (let y = centerY; y <= height; y += spacing) {
+        ctx.beginPath();
+        ctx.moveTo(centerX - tickSize, y);
+        ctx.lineTo(centerX + tickSize, y);
+        ctx.stroke();
+    }
+
+    for (let y = centerY - spacing; y >= 0; y -= spacing) {
+        ctx.beginPath();
+        ctx.moveTo(centerX - tickSize, y);
+        ctx.lineTo(centerX + tickSize, y);
+        ctx.stroke();
+    }
+}
+
+function drawLabels() {
+    const spacing = 40;
+    const centerX = width / 2;
+    const centerY = height / 2;
+    ctx.fillStyle = "rgba(242, 242, 238, 0.55)";
+    ctx.font = "10px monospace";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "top";
+
+    for (let x = centerX + spacing; x <= width; x += spacing) {
+        const value = Math.round((x - centerX) / spacing);
+        ctx.fillText(value, x, centerY + 10);
+    }
+
+    for (let x = centerX - spacing; x >= 0; x -= spacing) {
+        const value = Math.round((x - centerX) / spacing);
+        ctx.fillText(value, x, centerY + 10);
+    }
+
+    ctx.textAlign = "right";
+    ctx.textBaseline = "middle";
+
+    for (let y = centerY - spacing; y <= height; y += spacing) {
+        const value = Math.round((centerY - y) / spacing);
+        ctx.fillText(value, centerX - 10, y);
+    }
+
+    ctx.textAlign = "right";
+    ctx.textBaseline = "top";
+    ctx.fillText("0", centerX - 9, centerY + 10);
+}
+
 function drawGraph() {
     ctx.clearRect(0, 0, width, height);
 
     drawGrid();
     drawAxes();
+    drawTicks();
+    drawLabels();
 }
 
 window.addEventListener("resize", resizeCanvas);
